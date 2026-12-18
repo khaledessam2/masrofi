@@ -1,0 +1,14 @@
+<section class="how" id="how">
+  <div class="wrap">
+    <app-section-heading [sub]="sub()">Safe &amp; seamless<br>spending.</app-section-heading>
+    <div class="steps">
+      @for (s of steps; track s.title; let i = $index) {
+        <button class="step" [class.active]="current() === i" (click)="pick(i)" appReveal [revealDelay]="i * 0.1">
+          <h4>{{ s.title }}</h4>
+          <p>{{ s.text }}</p>
+        </button>
+      }
+    </div>
+    <div class="bar"><i [style.width.%]="(current() + 1) * 25"></i></div>
+  </div>
+</section>

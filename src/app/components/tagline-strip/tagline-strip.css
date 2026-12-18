@@ -1,0 +1,7 @@
+:host{display:block}
+.strip{background:var(--black);color:var(--yellow);overflow:hidden;white-space:nowrap;padding:20px 0;font-size:28px;font-weight:700}
+.strip-inner{display:inline-flex;gap:40px;align-items:center;animation:marquee 26s linear infinite}
+.strip:hover .strip-inner{animation-play-state:paused}
+app-icon{width:26px;height:26px;color:var(--pink)}
+@keyframes marquee{to{transform:translateX(-50%)}}
+@media(max-width:600px){.strip{font-size:20px}}

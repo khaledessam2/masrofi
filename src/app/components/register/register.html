@@ -1,0 +1,71 @@
+<section class="register" id="register">
+  <div class="bg-ring"></div>
+  <app-icon name="star" class="bg-star spin" />
+  <div class="wrap">
+    <div appReveal>
+      <h2>Join the<br><span>Masroofi</span><br>family.</h2>
+      <p class="lead">Register today and be among the first families to get Masroofi cards for your kids.</p>
+      <ul class="perks">
+        <li><app-icon name="star" />Visa Prepaid card for every child</li>
+        <li><app-icon name="star" />Real-time spending control</li>
+        <li><app-icon name="star" />Savings goals &amp; fun missions</li>
+        <li><app-icon name="star" />Built for parents, loved by kids</li>
+      </ul>
+      <img class="mini-card" [src]="theme.image(theme.color())" alt="" loading="lazy">
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate appReveal [revealDelay]="0.15">
+      @if (done(); as msg) {
+        <div class="success" aria-live="polite">
+          <app-icon name="star" />
+          <h3>Tcha Ching!</h3>
+          <p>{{ msg }}</p>
+          <button type="button" class="btn btn-yellow" (click)="reset()">Register another family</button>
+        </div>
+      } @else {
+        <h3>Let's Start!</h3>
+        <p class="hint">Fields marked * are required.</p>
+
+        <div class="field" [class.has-err]="bad('parentName')">
+          <label for="parentName">Parent Name *</label>
+          <input id="parentName" formControlName="parentName" type="text" placeholder="e.g. Nadine Kamal" autocomplete="name" [class.invalid]="bad('parentName')">
+          <div class="err">Please enter the parent's name.</div>
+        </div>
+
+        <div class="row">
+          <div class="field" [class.has-err]="bad('kid1')">
+            <label for="kid1">1st Kid Name *</label>
+            <input id="kid1" formControlName="kid1" type="text" placeholder="First child's name" [class.invalid]="bad('kid1')">
+            <div class="err">Please enter your first child's name.</div>
+          </div>
+          <div class="field">
+            <label for="kid2">2nd Kid Name <small>(optional)</small></label>
+            <input id="kid2" formControlName="kid2" type="text" placeholder="Second child's name">
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field" [class.has-err]="bad('jobTitle')">
+            <label for="jobTitle">Job Title *</label>
+            <input id="jobTitle" formControlName="jobTitle" type="text" placeholder="e.g. Engineer" autocomplete="organization-title" [class.invalid]="bad('jobTitle')">
+            <div class="err">Please enter your job title.</div>
+          </div>
+          <div class="field" [class.has-err]="bad('school')">
+            <label for="school">School Name *</label>
+            <input id="school" formControlName="school" type="text" placeholder="Your kids' school" [class.invalid]="bad('school')">
+            <div class="err">Please enter the school name.</div>
+          </div>
+        </div>
+
+        <div class="field" [class.has-err]="bad('address')">
+          <label for="address">Address *</label>
+          <textarea id="address" formControlName="address" placeholder="Street, area, city" autocomplete="street-address" [class.invalid]="bad('address')"></textarea>
+          <div class="err">Please enter your address.</div>
+        </div>
+
+        @if (failed()) { <p class="send-error" role="alert">Something went wrong sending your registration. Please try again.</p> }
+        <button type="submit" class="btn btn-yellow" [disabled]="sending()">{{ sending() ? 'Sending…' : 'Register now' }}</button>
+      }
+    </form>
+  </div>
+</section>

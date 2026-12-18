@@ -1,12 +1,22 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component } from '@angular/core';
+import { Navbar } from './components/navbar/navbar';
+import { Hero } from './components/hero/hero';
+import { TaglineStrip } from './components/tagline-strip/tagline-strip';
+import { Features } from './components/features/features';
+import { CardShowcase } from './components/card-showcase/card-showcase';
+import { AppShowcase } from './components/app-showcase/app-showcase';
+import { HowItWorks } from './components/how-it-works/how-it-works';
+import { Faq } from './components/faq/faq';
+import { Register } from './components/register/register';
+import { SiteFooter } from './components/site-footer/site-footer';
+import { ScrollTop } from './components/scroll-top/scroll-top';
 
 @Component({
-  imports: [RouterOutlet],
   selector: 'app-root',
-  styleUrl: './app.css',
+  imports: [
+    Navbar, Hero, TaglineStrip, Features, CardShowcase, AppShowcase,
+    HowItWorks, Faq, Register, SiteFooter, ScrollTop,
+  ],
   templateUrl: './app.html',
 })
-export class App {
-  protected readonly title = signal('masrofi');
-}
+export class App {}

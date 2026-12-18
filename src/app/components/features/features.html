@@ -1,0 +1,23 @@
+<section class="features" id="features">
+  <div class="wrap">
+    <app-section-heading sub="Where money, education and parenting collide, with a card your kids actually want to use. Tap a card to learn more.">
+      Control. Challenge.<br>Teach.
+    </app-section-heading>
+    <div class="grid3">
+      @for (f of features; track f.id; let i = $index) {
+        <button [class]="'card ' + f.cls" [class.open]="isOpen(f.id)"
+                [attr.aria-expanded]="isOpen(f.id)" (click)="toggle(f.id)" appReveal [revealDelay]="i * 0.1">
+          @switch (f.id) {
+            @case ('control') { <app-icon name="star" class="icon" style="color:var(--yellow)" /> }
+            @case ('challenge') { <svg class="icon" viewBox="0 0 80 80"><ellipse cx="40" cy="40" rx="26" ry="36" transform="rotate(20 40 40)" fill="#FBD963"/></svg> }
+            @case ('teach') { <svg class="icon" viewBox="0 0 80 80"><ellipse cx="40" cy="40" rx="34" ry="20" transform="rotate(-25 40 40)" fill="none" stroke="#191919" stroke-width="7"/></svg> }
+          }
+          <span class="tap">+</span>
+          <h3>{{ f.title }}</h3>
+          <p>{{ f.text }}</p>
+          <p class="more">{{ f.more }}</p>
+        </button>
+      }
+    </div>
+  </div>
+</section>

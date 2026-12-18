@@ -1,0 +1,20 @@
+<section class="app" id="app">
+  <div class="wrap">
+    <div class="app-img" appReveal>
+      <img src="images/app-phone.jpg" alt="Masroofi app showing balance, savings, a green card and upcoming missions" loading="lazy" width="1080" height="1080">
+    </div>
+    <div>
+      <app-section-heading style="--sub-gap:28px" sub="Kids see their balance, savings and missions. Parents see everything else.">
+        One app.<br>Whole family.
+      </app-section-heading>
+      <ul>
+        @for (p of points; track p.title; let i = $index) {
+          <li appReveal [revealDelay]="i * 0.1">
+            <app-icon name="star" />
+            <div><b>{{ p.title }}</b><span>{{ p.text }}</span></div>
+          </li>
+        }
+      </ul>
+    </div>
+  </div>
+</section>

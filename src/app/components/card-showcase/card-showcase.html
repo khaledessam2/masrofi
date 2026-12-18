@@ -1,0 +1,31 @@
+<section class="showcase" id="cards">
+  <svg class="coins" width="260" height="200" viewBox="0 0 260 200" aria-hidden="true">
+    <ellipse cx="60" cy="70" rx="34" ry="52" transform="rotate(-20 60 70)" fill="#FBD963"/>
+    <ellipse cx="140" cy="60" rx="34" ry="52" fill="#FBD963"/>
+    <ellipse cx="215" cy="80" rx="34" ry="52" transform="rotate(20 215 80)" fill="#FBD963"/>
+  </svg>
+  <div class="wrap">
+    <div appReveal>
+      <app-section-heading>Pick your<br>colour.</app-section-heading>
+      <p>Every Masroofi card is a Visa Prepaid card, accepted wherever Visa is. Kids choose the look; parents keep the keys.</p>
+      <div class="swatches" role="radiogroup" aria-label="Card colour">
+        @for (o of options; track o.id) {
+          <button class="swatch" [class.active]="color() === o.id" role="radio"
+                  [attr.aria-checked]="color() === o.id" (click)="pick(o.id)">
+            <i [style.background]="o.hex"></i>{{ o.label }}
+          </button>
+        }
+      </div>
+      <button class="toggle" [attr.aria-pressed]="details()" (click)="toggleDetails()">
+        <span class="track"></span>Show card details
+      </button><br>
+      <a href="#register" class="btn btn-pink">Get your card</a>
+    </div>
+    <div class="card-stage" appReveal [revealDelay]="0.15">
+      <div class="tilt" [style.transform]="tilt()" (pointermove)="onMove($event)" (pointerleave)="tilt.set('')">
+        <img [src]="src()" [alt]="alt()" [class.swap]="swapping()" (load)="swapping.set(false)" width="2008" height="1296">
+      </div>
+      <p class="card-hint">Move your mouse (or finger) over the card ✦</p>
+    </div>
+  </div>
+</section>

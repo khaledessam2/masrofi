@@ -1,0 +1,13 @@
+<section class="faq" id="faq">
+  <div class="wrap">
+    <app-section-heading sub="Quick answers for curious parents.">Good to know.</app-section-heading>
+    <div class="list" appReveal>
+      @for (it of items; track it.q; let i = $index) {
+        <div class="qa" [class.open]="open() === i">
+          <button [attr.aria-expanded]="open() === i" (click)="toggle(i)">{{ it.q }}<i>+</i></button>
+          <div class="ans"><div><p>{{ it.a }}</p></div></div>
+        </div>
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,12 @@
+:host{display:block}
+.faq{background:var(--white);padding:110px 0}
+.wrap{max-width:860px}
+.list{border-top:2px solid var(--black)}
+.qa{border-bottom:2px solid var(--black)}
+button{width:100%;background:none;border:0;display:flex;justify-content:space-between;align-items:center;gap:20px;text-align:left;font-size:21px;font-weight:700;padding:26px 0;cursor:pointer;color:var(--black)}
+i{flex:none;width:36px;height:36px;border-radius:50%;background:var(--yellow);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:22px;transition:transform .3s,background .3s}
+.qa.open i{transform:rotate(45deg);background:var(--pink)}
+.ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s ease}
+.qa.open .ans{grid-template-rows:1fr}
+.ans > div{overflow:hidden}
+p{padding:0 56px 26px 0;font-weight:300;font-size:17px}

@@ -1,0 +1,18 @@
+<header class="hero">
+  <app-icon name="star" class="s1 spin" />
+  <div class="wrap">
+    <div appReveal>
+      <h1>Payment<br><span>Made</span> Fun.</h1>
+      <p>The prepaid Visa card and app that turns pocket money into a game kids love and a tool parents trust.</p>
+      <a href="#register" class="btn btn-yellow">Register your family</a>
+    </div>
+    <div class="hero-img" appReveal [revealDelay]="0.15" (pointermove)="onMove($event)" (pointerleave)="transform.set('')">
+      <div class="frame" [style.transform]="transform()">
+        <img src="images/cards-fan.png" alt="Masroofi Visa Prepaid cards in black, green and red" class="float" width="1080" height="1080">
+      </div>
+    </div>
+  </div>
+  <svg class="blobs" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#191919" d="M0,110 L0,60 C60,0 140,0 180,55 C220,5 310,5 350,60 C400,10 480,10 520,58 C570,8 650,8 690,60 C740,10 820,10 860,58 C910,8 990,8 1030,60 C1080,10 1160,10 1200,58 C1250,8 1330,8 1370,60 C1400,30 1430,40 1440,50 L1440,110 Z"/>
+  </svg>
+</header>

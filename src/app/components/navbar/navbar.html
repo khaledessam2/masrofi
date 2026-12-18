@@ -1,0 +1,16 @@
+<div class="progress" [style.width.%]="scroll.progress()"></div>
+<nav>
+  <div class="wrap">
+    <app-logo />
+    <button class="burger" [class.open]="open()" (click)="open.set(!open())"
+            aria-label="Menu" [attr.aria-expanded]="open()" aria-controls="links">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-links" id="links" [class.open]="open()">
+      @for (l of links; track l.id) {
+        <a [href]="'#' + l.id" [class.active]="scroll.activeId() === l.id" (click)="open.set(false)">{{ l.label }}</a>
+      }
+      <a href="#register" class="btn btn-yellow" (click)="open.set(false)">Let's Start!</a>
+    </div>
+  </div>
+</nav>
