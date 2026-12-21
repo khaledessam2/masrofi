@@ -14,12 +14,13 @@ const EMAILJS = {
 export class RegistrationService {
   /**
    * Emails the registration via EmailJS. Template variables:
-   * {{parent_name}} {{reply_to}} {{kid1}} {{kid2}} {{job_title}} {{school}} {{address}}
+   * {{parent_name}} {{reply_to}} {{phone}} {{kid1}} {{kid2}} {{job_title}} {{school}} {{address}}
    */
   register(data: Registration): Observable<RegistrationResult> {
     const params = {
       parent_name: data.parentName,
       reply_to: data.email,
+      phone: data.phone,
       kid1: data.kid1,
       kid2: data.kid2 || '—',
       job_title: data.jobTitle,

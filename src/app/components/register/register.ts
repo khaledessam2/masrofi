@@ -22,6 +22,7 @@ export class Register {
   protected form = this.fb.group({
     parentName: ['', Validators.required],
     email: ['', [Validators.required, Validators.email]],
+    phone: ['', [Validators.required, Validators.pattern(/^\+?[0-9\s-]{8,15}$/)]],
     kid1: ['', Validators.required],
     kid2: [''],
     jobTitle: ['', Validators.required],

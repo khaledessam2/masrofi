@@ -32,11 +32,17 @@
             <input id="parentName" formControlName="parentName" type="text" placeholder="e.g. Nadine Kamal" autocomplete="name" [class.invalid]="bad('parentName')">
             <div class="err">Please enter the parent's name.</div>
           </div>
-          <div class="field" [class.has-err]="bad('email')">
-            <label for="email">Email *</label>
-            <input id="email" formControlName="email" type="email" placeholder="you@example.com" autocomplete="email" [class.invalid]="bad('email')">
-            <div class="err">Please enter a valid email address.</div>
+          <div class="field" [class.has-err]="bad('phone')">
+            <label for="phone">Phone number *</label>
+            <input id="phone" formControlName="phone" type="tel" placeholder="01012345678" autocomplete="tel" [class.invalid]="bad('phone')">
+            <div class="err">Please enter a valid phone number.</div>
           </div>
+        </div>
+
+        <div class="field" [class.has-err]="bad('email')">
+          <label for="email">Email *</label>
+          <input id="email" formControlName="email" type="email" placeholder="you@example.com" autocomplete="email" [class.invalid]="bad('email')">
+          <div class="err">Please enter a valid email address.</div>
         </div>
 
         <div class="row">

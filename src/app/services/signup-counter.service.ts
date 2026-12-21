@@ -8,7 +8,7 @@ const API = 'https://abacus.jasoncameron.dev';
 const NAMESPACE = 'mf-k7q2x9-signups';
 const KEY = 'registrations';
 /** Starting offset so the public number begins at 11365 (the stored counter already held 5). */
-const BASE = 11360;
+const BASE = 1065;
 
 @Injectable({ providedIn: 'root' })
 export class SignupCounterService {
