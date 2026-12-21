@@ -26,10 +26,17 @@
         <h3>Let's Start!</h3>
         <p class="hint">Fields marked * are required.</p>
 
-        <div class="field" [class.has-err]="bad('parentName')">
-          <label for="parentName">Parent Name *</label>
-          <input id="parentName" formControlName="parentName" type="text" placeholder="e.g. Nadine Kamal" autocomplete="name" [class.invalid]="bad('parentName')">
-          <div class="err">Please enter the parent's name.</div>
+        <div class="row">
+          <div class="field" [class.has-err]="bad('parentName')">
+            <label for="parentName">Parent Name *</label>
+            <input id="parentName" formControlName="parentName" type="text" placeholder="e.g. Nadine Kamal" autocomplete="name" [class.invalid]="bad('parentName')">
+            <div class="err">Please enter the parent's name.</div>
+          </div>
+          <div class="field" [class.has-err]="bad('email')">
+            <label for="email">Email *</label>
+            <input id="email" formControlName="email" type="email" placeholder="you@example.com" autocomplete="email" [class.invalid]="bad('email')">
+            <div class="err">Please enter a valid email address.</div>
+          </div>
         </div>
 
         <div class="row">

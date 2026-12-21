@@ -2,6 +2,7 @@ import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Registration } from '../../models';
 import { CardThemeService } from '../../services/card-theme.service';
+import { SignupCounterService } from '../../services/signup-counter.service';
 import { RegistrationService } from '../../services/registration.service';
 import { Reveal } from '../../shared/directives/reveal';
 import { Icon } from '../../shared/icon/icon';
@@ -15,10 +16,12 @@ import { Icon } from '../../shared/icon/icon';
 export class Register {
   protected theme = inject(CardThemeService);
   private registration = inject(RegistrationService);
+  private counter = inject(SignupCounterService);
   private fb = inject(FormBuilder).nonNullable;
 
   protected form = this.fb.group({
     parentName: ['', Validators.required],
+    email: ['', [Validators.required, Validators.email]],
     kid1: ['', Validators.required],
     kid2: [''],
     jobTitle: ['', Validators.required],
@@ -48,6 +51,7 @@ export class Register {
       next: (r) => {
         this.sending.set(false);
         this.done.set(r.message);
+        this.counter.increment();
       },
       error: (e) => {
         console.error(`EmailJS error: ${e?.status} - ${e?.text ?? e?.message ?? e}`);

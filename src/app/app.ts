@@ -7,6 +7,7 @@ import { CardShowcase } from './components/card-showcase/card-showcase';
 import { AppShowcase } from './components/app-showcase/app-showcase';
 import { HowItWorks } from './components/how-it-works/how-it-works';
 import { Faq } from './components/faq/faq';
+import { SignupCounter } from './components/signup-counter/signup-counter';
 import { Register } from './components/register/register';
 import { SiteFooter } from './components/site-footer/site-footer';
 import { ScrollTop } from './components/scroll-top/scroll-top';
@@ -15,7 +16,7 @@ import { ScrollTop } from './components/scroll-top/scroll-top';
   selector: 'app-root',
   imports: [
     Navbar, Hero, TaglineStrip, Features, CardShowcase, AppShowcase,
-    HowItWorks, Faq, Register, SiteFooter, ScrollTop,
+    HowItWorks, Faq, SignupCounter, Register, SiteFooter, ScrollTop,
   ],
   templateUrl: './app.html',
 })

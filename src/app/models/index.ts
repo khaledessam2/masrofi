@@ -43,6 +43,7 @@ export interface FaqItem {
 
 export interface Registration {
   parentName: string;
+  email: string;
   kid1: string;
   kid2: string;
   jobTitle: string;

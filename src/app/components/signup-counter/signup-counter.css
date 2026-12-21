@@ -1,0 +1,7 @@
+:host{display:block}
+.counter{background:var(--black);color:#fff;padding:90px 0;text-align:center;position:relative;overflow:hidden}
+.wrap{display:flex;flex-direction:column;align-items:center;gap:6px}
+app-icon{width:44px;height:44px;color:var(--yellow);margin-bottom:6px}
+.num{font-size:clamp(72px,14vw,150px);font-weight:700;line-height:1;color:var(--yellow);text-shadow:3px 3px 0 var(--green);font-variant-numeric:tabular-nums}
+p{font-size:clamp(18px,2.4vw,24px);font-weight:300;margin:14px 0 26px}
+p b{font-weight:700;color:var(--pink)}
