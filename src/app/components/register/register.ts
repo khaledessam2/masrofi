@@ -1,11 +1,12 @@
 import { Component, inject, signal } from '@angular/core';
-import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { Registration } from '../../models';
 import { CardThemeService } from '../../services/card-theme.service';
 import { SignupCounterService } from '../../services/signup-counter.service';
 import { RegistrationService } from '../../services/registration.service';
 import { Reveal } from '../../shared/directives/reveal';
 import { Icon } from '../../shared/icon/icon';
+import * as v from './register.validators';
 
 @Component({
   selector: 'app-register',
@@ -20,15 +21,17 @@ export class Register {
   private fb = inject(FormBuilder).nonNullable;
 
   protected form = this.fb.group({
-    parentName: ['', Validators.required],
-    email: ['', [Validators.required, Validators.email]],
-    phone: ['', [Validators.required, Validators.pattern(/^\+?[0-9\s-]{8,15}$/)]],
-    kid1: ['', Validators.required],
-    kid2: [''],
-    jobTitle: ['', Validators.required],
-    school: ['', Validators.required],
-    address: ['', Validators.required],
+    parentName: ['', v.fullName],
+    email: ['', v.email],
+    phone: ['', v.egyptianMobile],
+    kid1: ['', v.childName],
+    kid2: ['', v.optionalChildName],
+    jobTitle: ['', v.label],
+    school: ['', v.label],
+    address: ['', v.address],
   });
+  /** Honeypot: hidden from people, so only bots fill it in. */
+  protected trap = this.fb.control('');
   protected submitted = signal(false);
   protected sending = signal(false);
   protected done = signal<string | null>(null);
@@ -46,9 +49,16 @@ export class Register {
       document.querySelector<HTMLElement>('app-register .invalid')?.focus();
       return;
     }
+    if (this.trap.value) {
+      // Pretend it worked so the bot doesn't retry; nothing is emailed.
+      this.done.set('Thanks! Your registration was received.');
+      return;
+    }
     this.sending.set(true);
     this.failed.set(false);
-    this.registration.register(this.form.getRawValue()).subscribe({
+    const data = this.form.getRawValue();
+    for (const key of Object.keys(data) as (keyof Registration)[]) data[key] = data[key].trim();
+    this.registration.register(data).subscribe({
       next: (r) => {
         this.sending.set(false);
         this.done.set(r.message);
@@ -64,6 +74,7 @@ export class Register {
 
   protected reset() {
     this.form.reset();
+    this.trap.reset();
     this.submitted.set(false);
     this.done.set(null);
   }

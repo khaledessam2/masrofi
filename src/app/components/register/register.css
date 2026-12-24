@@ -36,3 +36,4 @@ form .btn{width:100%;margin-top:8px;font-size:18px;padding:18px}
 .bg-ring{position:absolute;width:420px;height:240px;border:18px solid var(--red);border-radius:50%;right:-120px;top:-60px;transform:rotate(-20deg);z-index:1}
 @media(max-width:900px){.wrap{grid-template-columns:1fr}.row{grid-template-columns:1fr;gap:0}form{padding:32px 22px}.mini-card{display:none}}
 .send-error{color:var(--red);font-size:14px;margin:0 0 12px}
+.trap{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
